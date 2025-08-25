@@ -18,13 +18,11 @@
     },
     {
       "inherits": [ "binary_env" ],
-      "name": "linux",
-      "generator": "Ninja Multi-Config"
+      "name": "linux"
     },
     {
       "inherits": [ "binary_env" ],
       "name": "emscripten",
-      "generator": "Ninja Multi-Config",
       "toolchainFile": "$env{EMSDK}/upstream/emscripten/cmake/Modules/Platform/Emscripten.cmake",
       "vendor": {
         "jetbrains.com/clion": {

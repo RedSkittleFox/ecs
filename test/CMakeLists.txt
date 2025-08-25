@@ -6,6 +6,8 @@ FetchContent_Declare(
     googletest
     URL https://github.com/google/googletest/archive/refs/tags/v1.13.0.zip
 )
+
+
 # For Windows: Prevent overriding the parent project's compiler/linker settings
 set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(googletest)
@@ -25,15 +27,11 @@ target_sources(
 
 target_link_libraries(
     fox_ecs_tests
-    GTest::gtest_main
-    GTest::gmock_main
-    fox_ecs
+    PRIVATE
+        fox::ecs
+        GTest::gtest_main
+        GTest::gmock_main
 )
 
 include(GoogleTest)
 gtest_discover_tests(fox_ecs_tests)
-
-set_target_properties(gtest_main PROPERTIES FOLDER "vendor")
-set_target_properties(gtest PROPERTIES FOLDER "vendor")
-set_target_properties(gmock_main PROPERTIES FOLDER "vendor")
-set_target_properties(gmock PROPERTIES FOLDER "vendor")
