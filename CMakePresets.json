@@ -1,0 +1,58 @@
+{
+  "version": 4,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 21
+  },
+  "configurePresets": [
+    {
+      "name": "binary_env",
+      "hidden": true,
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "FOX_ECS_BUILD_SAMPLES" : true,
+        "FOX_ECS_BUILD_TESTS" : true,
+        "FOX_ECS_BUILD_BENCHMARKS" : true 
+      }
+    },
+    {
+      "inherits": [ "binary_env" ],
+      "name": "linux",
+      "generator": "Ninja Multi-Config"
+    },
+    {
+      "inherits": [ "binary_env" ],
+      "name": "emscripten",
+      "generator": "Ninja Multi-Config",
+      "toolchainFile": "$env{EMSDK}/upstream/emscripten/cmake/Modules/Platform/Emscripten.cmake",
+      "vendor": {
+        "jetbrains.com/clion": {
+          "toolchain": "Emscripten"
+        }
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "linux-debug",
+      "configurePreset": "linux",
+      "configuration": "Debug"
+    },
+    {
+      "name": "linux-release",
+      "configurePreset": "linux",
+      "configuration": "Release"
+    },
+    {
+      "name": "emscripten-debug",
+      "configurePreset": "emscripten",
+      "configuration": "Debug"
+    },
+    {
+      "name": "emscripten-release",
+      "configurePreset": "emscripten",
+      "configuration": "Release"
+    }
+  ]
+}
